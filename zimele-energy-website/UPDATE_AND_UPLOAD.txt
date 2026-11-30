@@ -1,0 +1,33 @@
+ZIMELE WEBSITE UPDATE — 22 NOVEMBER 2026
+
+Changes
+- Cleaned white-front tanker in the hero slideshow and admin login background.
+- Hero headline: Fuelling transport. Enabling opportunity.
+- Public wording and page description now refer to transport businesses owned by historically disadvantaged South Africans.
+- Footer Contact us button opens the existing enquiry form.
+- Existing slideshow, layouts, animations and corner radiuses retained.
+
+AFRIHOST UPLOAD (no terminal required)
+1. Download and extract this project ZIP on your computer.
+2. Back up the current website files in the domain's document root (normally public_html).
+3. Open that document root in cPanel File Manager.
+4. Upload afrihost-upload.zip from this project folder and extract it directly there.
+5. index.html, assets/, admin/ and fuel-prices.json must sit directly in the document root, not inside a dist or project folder.
+6. Confirm replacing the matching website files. Keep unrelated hosting and email files.
+7. Hard-refresh your website (Ctrl+F5) and test the footer Contact us button on desktop and phone.
+
+SOURCE PROJECT / VS CODE
+Open the project folder, then run:
+npm ci
+npm run dev
+
+For a fresh production build:
+npm run build
+Upload the CONTENTS of dist/ into the domain's document root.
+
+Verification: all 11 existing automated tests pass; production build passes.
+Browser preview checks could not run because Chromium is blocked in this environment. Check desktop and phone after upload.
+
+Existing form delivery: no recipient email is configured. The form currently prepares/copies an enquiry; it does not deliver messages to an inbox. To enable the existing email option, enter the confirmed company email in src/config/siteConfig.js and rebuild. That option opens the visitor's email app.
+
+This package has not been uploaded to Afrihost.

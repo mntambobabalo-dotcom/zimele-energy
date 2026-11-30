@@ -1,0 +1,118 @@
+export const deliveries = [
+  ['ZM-1047', 'Site B', 'Fleet Partner A', '18,000 L', '15 Nov · 09:30', 'Delayed'],
+  ['ZM-1046', 'Site A', 'Fleet Partner B', '12,000 L', '15 Nov · 08:00', 'Delivered'],
+  ['ZM-1048', 'Site C', 'Fleet Partner A', '16,500 L', '15 Nov · 14:00', 'Scheduled'],
+];
+
+export const workspaces = {
+  overview: {
+    role: 'Super Admin',
+    nav: 'Overview',
+    icon: 'grid',
+    title: 'Overview',
+    description: 'Diesel deliveries, site activity and items that need attention.',
+    stats: [
+      ['Diesel delivered', '186,400 L', 'Across 18 completed deliveries', 'drop'],
+      ['Active sites', '06', '1 delivery scheduled, 1 delayed', 'site'],
+      ['Invoices awaiting review', '04', '1 requires a delivery document', 'wallet'],
+      ['Open incidents', '02', '1 operations · 1 IT', 'shield'],
+    ],
+    attention: [
+      ['Delivery delayed at Site B', 'Operations · ZM-1047', 'Today', 'truck'],
+      ['Delivery document missing', 'Finance · INV-2048', 'Today', 'wallet'],
+      ['Repeated sign-in failures', 'IT · Access alert', 'Yesterday', 'shield'],
+    ],
+    tableTitle: 'Recent deliveries',
+    columns: ['Delivery', 'Site', 'Contractor', 'Diesel volume', 'Scheduled', 'Status'],
+    rows: deliveries,
+  },
+  operations: {
+    role: 'Operations Manager',
+    nav: 'Operations',
+    icon: 'truck',
+    title: 'Today’s schedule',
+    description: 'Review mine deliveries, contractor assignments and site exceptions.',
+    stats: [
+      ['Scheduled', '01', 'Next delivery to Site C', 'calendar'],
+      ['Delivered', '01', 'Site A delivery completed', 'drop'],
+      ['Delayed', '01', 'Site B requires follow-up', 'truck'],
+      ['Planned volume', '46,500 L', 'Across today’s three dispatches', 'site'],
+    ],
+    attention: [
+      ['Confirm revised arrival time', 'Site B · ZM-1047', 'Today', 'truck'],
+      ['Confirm receiving contact', 'Site C · ZM-1048', 'Today', 'site'],
+    ],
+    tableTitle: 'Delivery schedule',
+    columns: ['Delivery', 'Site', 'Contractor', 'Diesel volume', 'Scheduled', 'Status'],
+    rows: deliveries,
+  },
+  finance: {
+    role: 'Finance',
+    nav: 'Finance',
+    icon: 'wallet',
+    title: 'Invoices to review',
+    description: 'Review invoice records, delivery evidence and settlement readiness.',
+    stats: [
+      ['Awaiting review', '04', 'Sample invoice queue', 'wallet'],
+      ['Missing documents', '01', 'Delivery evidence outstanding', 'folder'],
+      ['Ready to reconcile', '02', 'Delivery documents available', 'grid'],
+      ['Volume discrepancy', '01', 'Invoice volume requires review', 'drop'],
+    ],
+    attention: [
+      ['Delivery document missing', 'INV-2048 · Site B', 'Today', 'folder'],
+      ['Review volume discrepancy', 'INV-2049 · Site C', 'Today', 'drop'],
+    ],
+    tableTitle: 'Invoice queue',
+    columns: ['Invoice', 'Site', 'Volume', 'Document', 'Status'],
+    rows: [
+      ['INV-2048', 'Site B', '18,000 L', 'Missing', 'Needs attention'],
+      ['INV-2049', 'Site C', '16,500 L', 'On file', 'Needs review'],
+      ['INV-2046', 'Site A', '12,000 L', 'On file', 'Ready to reconcile'],
+      ['INV-2045', 'Site A', '14,000 L', 'On file', 'Ready to reconcile'],
+    ],
+  },
+  contractor: {
+    role: 'Contractor',
+    nav: 'Contractors',
+    icon: 'users',
+    title: 'My deliveries',
+    description: 'Review Fleet Partner A jobs and proof-of-delivery tasks.',
+    stats: [
+      ['Assigned deliveries', '02', 'Fleet Partner A', 'truck'],
+      ['Next delivery', '14:00', 'Site C · 15 Nov', 'calendar'],
+      ['Delayed', '01', 'Site B', 'activity'],
+      ['Proof of delivery', '01 due', 'After completing delivery at Site B', 'folder'],
+    ],
+    attention: [
+      ['Provide an updated arrival time', 'Site B · ZM-1047', 'Today', 'truck'],
+      ['Prepare proof of delivery', 'Site B · ZM-1047', 'After delivery', 'folder'],
+    ],
+    tableTitle: 'Assigned jobs',
+    columns: ['Delivery', 'Site', 'Contractor', 'Diesel volume', 'Scheduled', 'Status'],
+    rows: deliveries.filter((delivery) => delivery[2] === 'Fleet Partner A'),
+  },
+  it: {
+    role: 'IT',
+    nav: 'IT',
+    icon: 'shield',
+    title: 'System health',
+    description: 'Monitor service availability, access alerts and technical incidents.',
+    stats: [
+      ['Services monitored', '03', 'Workspace, documents and notifications', 'activity'],
+      ['Operational', '02', 'Workspace and documents', 'grid'],
+      ['Degraded', '01', 'Notification delivery', 'activity'],
+      ['Open access alerts', '01', 'Repeated sign-in failures', 'shield'],
+    ],
+    attention: [
+      ['Investigate repeated sign-in failures', 'Access alert · IT-021', 'Today', 'shield'],
+      ['Review notification delivery delays', 'Service health · IT-022', 'Today', 'activity'],
+    ],
+    tableTitle: 'Service status',
+    columns: ['Service', 'Last checked', 'Owner', 'Status'],
+    rows: [
+      ['Workspace', '15 Nov · 10:20', 'IT', 'Operational'],
+      ['Documents', '15 Nov · 10:20', 'IT', 'Operational'],
+      ['Notifications', '15 Nov · 10:20', 'IT', 'Degraded'],
+    ],
+  },
+};

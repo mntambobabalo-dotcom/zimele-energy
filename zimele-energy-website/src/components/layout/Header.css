@@ -1,0 +1,213 @@
+.header {
+  min-height: 112px;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: block;
+  width: 185px;
+  flex-shrink: 0;
+}
+.brand img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* Independently centred: logo and CTA widths cannot push the four links right. */
+.desktop-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  white-space: nowrap;
+}
+.desktop-nav a {
+  color: var(--ivory);
+  font-size: 15px;
+  padding: 14px 0;
+  text-decoration: none;
+  position: relative;
+}
+.desktop-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s;
+}
+.desktop-nav a:hover::after,
+.desktop-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.header__contact {
+  min-height: 48px;
+  width: 168px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--ivory);
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.header__contact:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.header .header__menu {
+  display: none;
+}
+.menu-mark {
+  width: 20px;
+  height: 10px;
+  border-top: 1.5px solid;
+  border-bottom: 1.5px solid;
+}
+.dialog.mobile-menu {
+  color: var(--ivory);
+  background: var(--charcoal-texture) center / cover;
+  border-radius: 0;
+  width: min(440px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+}
+.mobile-menu .dialog__panel {
+  min-height: 100%;
+  padding: 170px 24px 26px;
+  background: rgb(18 23 23 / 18%);
+  display: flex;
+  flex-direction: column;
+}
+.mobile-menu .dialog__panel > h2 {
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--gold);
+  margin: 0 0 26px;
+  font-weight: 500;
+}
+.mobile-menu .dialog__close {
+  top: 58px;
+  right: 24px;
+  color: var(--ivory);
+  border-color: rgb(244 241 233 / 30%);
+}
+.mobile-menu__strip {
+  height: 40px;
+  background: var(--gold);
+  color: var(--ink);
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.mobile-menu__brand {
+  position: absolute;
+  top: 65px;
+  left: 24px;
+}
+.mobile-menu__brand img {
+  object-fit: contain;
+  display: block;
+}
+.mobile-menu__nav {
+  margin-bottom: 50px;
+}
+.mobile-menu__nav a {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid rgb(244 241 233 / 20%);
+  text-decoration: none;
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: clamp(27px, 7.7vw, 32px);
+}
+.mobile-menu__nav .material-icon {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+.mobile-menu__nav a:hover {
+  color: var(--gold);
+}
+.mobile-menu__contact {
+  margin-bottom: 54px;
+}
+.mobile-menu__fuel {
+  margin-bottom: 32px;
+}
+.mobile-menu__fuel button {
+  color: var(--ivory);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 50px;
+  padding: 0;
+  font-size: 18px;
+  text-align: left;
+}
+.mobile-menu__fuel .material-icon {
+  color: var(--gold);
+}
+.mobile-menu__country {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+}
+@media (max-width: 1100px) {
+  .desktop-nav {
+    gap: 27px;
+  }
+  .brand {
+    width: 160px;
+  }
+  .header__contact {
+    width: 146px;
+  }
+}
+@media (max-width: 960px) {
+  .desktop-nav,
+  .header__contact {
+    display: none;
+  }
+  .header .header__menu {
+    display: grid;
+  }
+  .header {
+    min-height: 84px;
+  }
+  .brand {
+    width: 137px;
+  }
+}
+@media (max-height: 740px) {
+  .mobile-menu .dialog__panel {
+    padding-top: 132px;
+  }
+  .mobile-menu__nav {
+    margin-bottom: 32px;
+  }
+  .mobile-menu__nav a {
+    min-height: 65px;
+  }
+  .mobile-menu__contact {
+    margin-bottom: 40px;
+  }
+}
